@@ -2,7 +2,9 @@
 
 <One line: what this repository is, and what it is not.>
 
-Read this file first in every session. Keep changes atomic and reviewable.
+Read this file first in every session, then [STATUS.md](STATUS.md) for what works
+and what is blocked. Terms: [GLOSSARY.md](GLOSSARY.md). Keep changes atomic and
+reviewable.
 
 ## Commands
 
@@ -18,12 +20,18 @@ humans run the same commands.
 
 ## Development Process (mandatory)
 
-1. **Spec first**: Non-trivial work starts with a short spec in `specs/` or linked issue. Confirm understanding before coding.
+Details: [docs/dev-process.md](docs/dev-process.md).
+
+1. **Spec when a contract changes**: data format, wire protocol, CLI, config schema
+   or public API. Write a short spec in `specs/` first and confirm it before coding.
+   Other work needs only an issue or the PR description.
 2. **Plan**: Write a short plan (steps + verification points) before large changes.
-3. **Small changes**: Prefer atomic, reviewable slices. One intent per commit/PR.
-4. **Verify**: Run relevant checks and show evidence. Do not claim success without output.
+3. **Small changes**: One intent per commit and per PR. Push the branch at least daily.
+4. **Verify**: Run `just check` and the relevant domain checks; paste the output. Do
+   not claim success without it.
 5. **Review**: Independent review before merge. No self-merge of agent-written code.
-6. **Document**: Update docs or add ADR when conventions or architecture change.
+6. **Record**: Add an ADR in `docs/adr/` when an architecture decision or convention
+   changes. Update `STATUS.md` when what works changes.
 
 ## Boundaries
 

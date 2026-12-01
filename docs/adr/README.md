@@ -1,23 +1,8 @@
 # Architecture Decision Records
 
-Place ADRs here when making significant technical decisions.
+Write an ADR after a decision that is hard to reverse or that sets a convention: a
+data format, a process boundary, a transport, a dependency the rest of the code
+builds on. Link it from the PR.
 
-Filename pattern: `NNNN-short-title.md`
-
-Example:
-
-```markdown
-# 0001: Record Title
-
-## Status
-Accepted
-
-## Context
-What is the issue we are seeing?
-
-## Decision
-What is the change we are proposing?
-
-## Consequences
-What becomes easier or harder?
-```
+Copy [0000-template.md](0000-template.md) to `NNNN-short-title.md` with the next
+number. Do not rewrite an accepted decision; write a new ADR that supersedes it.

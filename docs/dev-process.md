@@ -26,4 +26,8 @@ This document defines the expected workflow for human + AI agent collaboration o
 
 ## Skills Location
 
-Team skills live in `.agents/skills/`. They travel with the repository so every clone has them available to Codex and compatible agents.
+Team skills live in `.agents/skills/<name>/SKILL.md`: a folder with `name` and
+`description` frontmatter, plus optional `scripts/` and `references/`. Codex reads
+`.agents/skills`; Claude Code reads `.claude/skills`, a symlink to the same folder.
+`tests/test_repo_layout.py` fails if a skill is a loose file or its `name` does not
+match its folder.

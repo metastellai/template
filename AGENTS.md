@@ -1,20 +1,20 @@
 # AGENTS.md
 
-Embodied AI / Physical AI data platform template (real2sim2real, synthetic data, asset pipelines, simulation).
+<One line: what this repository is, and what it is not.>
 
 Read this file first in every session. Keep changes atomic and reviewable.
 
 ## Commands
 
 ```bash
-# Setup
-uv sync
-
-# Checks (run before finishing work)
-uv run ruff check .
-uv run pytest -x
-# Add: typecheck, data validation, sim checks as needed
+uv sync                      # setup
+uv run just check            # lint, format check and tests; CI runs the same
+uv run just fmt              # format and fix lint in place
+uv run just test -k <name>   # one test
 ```
+
+Add repository-specific recipes to the `Justfile` and list them here, so agents and
+humans run the same commands.
 
 ## Development Process (mandatory)
 
@@ -40,9 +40,12 @@ uv run pytest -x
 
 ## Skills
 
-Prefer skills under `.agents/skills/` when the task matches.
+Prefer a skill when the task matches. A skill is a folder,
+`.agents/skills/<name>/SKILL.md` (Codex reads it there); `.claude/skills` links to the
+same folder for Claude Code. List this repository's skills here:
 
-- `asset-pipeline`: CAD / USD / SimReady conversion and validation workflows.
+- `asset-pipeline`: CAD / USD / SimReady conversion and validation (example; delete
+  it if this repository does no asset work).
 - NVIDIA official skills (Isaac Sim, Omniverse CAD-to-SimReady, etc.) are encouraged when relevant.
 
 ## Code & Style

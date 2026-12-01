@@ -37,14 +37,20 @@ Details: [docs/dev-process.md](docs/dev-process.md).
 
 **Ask first**
 - New dependencies, data schema / format changes, or external service integrations.
+- Anything that sends commands to a real robot, and any change to safety limits.
 - Changes to simulation physics, asset standards, quality gates, or CI.
 - Anything under `infra/`, secrets, or production configs.
 
 **Never**
-- Commit secrets or credentials.
+- Commit secrets or credentials, `.env` files or SSH keys.
+- Connect CI or tests to a robot or a workstation. Use fakes.
 - Edit generated files by hand.
 - Force-push or merge without explicit human approval.
 - Invent file paths, API behavior, or test results.
+
+## Hardware
+
+Access, fakes and safety rules: [docs/hardware.md](docs/hardware.md).
 
 ## Skills
 

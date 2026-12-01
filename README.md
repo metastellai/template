@@ -10,7 +10,8 @@ first.
 2. Rename the package: the `template/` folder, `name` and `packages` in
    `pyproject.toml`, and the import in `tests/test_smoke.py`. Then run `uv lock`.
 3. Replace the first line of [AGENTS.md](AGENTS.md) with what this repository is,
-   and the examples in [STATUS.md](STATUS.md) and [GLOSSARY.md](GLOSSARY.md).
+   the examples in [STATUS.md](STATUS.md) and [GLOSSARY.md](GLOSSARY.md), and the
+   access section of [docs/hardware.md](docs/hardware.md).
 4. Check that everything is green:
 
    ```bash
@@ -36,6 +37,7 @@ tests/                          pytest; test_repo_layout.py checks doc links and
 docs/
   README.md                     index of maintained docs
   dev-process.md                branches, commits, PRs, review, quality gates
+  hardware.md                   robot and workstation access, fakes, safety rules
   adr/                          architecture decision records (copy 0000-template.md)
 specs/                          specs for contract changes (copy 000-template.md)
 .agents/skills/<name>/SKILL.md  team skills (Codex reads this folder)
@@ -49,5 +51,6 @@ specs/                          specs for contract changes (copy 000-template.md
 - Maximize useful AI assistance; keep agent context small and accurate.
 - One command list: what you run locally is what CI runs.
 - Small, verified, reviewed changes. Evidence before "done".
+- Every hardware boundary has a fake, so CI never needs the robot.
 
 Rules: [AGENTS.md](AGENTS.md) and [docs/dev-process.md](docs/dev-process.md).

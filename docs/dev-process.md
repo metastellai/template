@@ -48,6 +48,8 @@ agent wrote, which the review rule depends on.
 - Every PR passes CI (`just check`).
 - Simulation or data pipeline changes include their validation output.
 - Architecture or convention changes link an ADR.
+- Code that talks to hardware has a fake and is tested against it
+  ([hardware.md](hardware.md)). CI never connects to hardware.
 
 ## Skills Location
 
